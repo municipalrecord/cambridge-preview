@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-base="/cambridge-preview">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search the Public Record — The Cambridge Record</title>
+  <link rel="stylesheet" href="/cambridge-preview/assets/styles.css" />
+</head>
+<body>
+  <header class="phero-sub">
+    <img class="bg" src="/cambridge-preview/images/home/city-hall-wide-1920.jpg" alt="" />
+    <div class="fade"></div>
+    <div class="phero-sub-inner">
+      <a class="sub-brand" href="/cambridge-preview/">
+        <span class="sub-brand-the">The</span>
+        <span class="sub-brand-title">Cambridge Record</span>
+      </a>
+      <nav class="sub-nav">
+        <a href="/cambridge-preview/council/">City Council</a><a href="/cambridge-preview/school/">School Committee</a><a href="/cambridge-preview/boards/">Boards</a><a class="active-link" href="/cambridge-preview/search/">Search</a><a href="https://cambridgerecord.org/about.html" target="_blank" rel="noopener">About</a>
+      </nav>
+    </div>
+  </header>
+  <div id="search-app" class="container">
+    <div class="breadcrumb">
+      <a class="crumb-link" href="/cambridge-preview/">← Cambridge, MA</a>
+      <span style="color:var(--muted)">/</span>
+      <span>Search the Record</span>
+    </div>
+
+    <h1 class="page-title">Search the Public Record</h1>
+    <div class="meta-line">Search full text of agendas, orders, ordinances, City Manager communications, board minutes, and Clerk dockets back to 1942.</div>
+
+    <form class="search-bar-lg" onsubmit="runSearch(); return false;">
+      <input id="adv-q" type="search" placeholder="Keywords, street, school, board, or code (e.g., Alewife, Special Education, zoning)" aria-label="Search the record" oninput="runSearch()" />
+      <select id="adv-sort" aria-label="Sort order" onchange="runSearch()">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="search-layout">
+      <aside class="filter-rail">
+        <div class="section-head" style="margin-bottom:0">
+          <h2 class="section-title">Filters</h2>
+          <span class="reset-link" onclick="resetSearchFilters()">Reset</span>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Body</div>
+          <label class="filter-opt"><input type="radio" name="f-body" value="all" checked onchange="runSearch()" /> All bodies</label>
+          <label class="filter-opt"><input type="radio" name="f-body" value="City Council" onchange="runSearch()" /> City Council</label>
+          <label class="filter-opt"><input type="radio" name="f-body" value="School Committee" onchange="runSearch()" /> School Committee</label>
+          <label class="filter-opt"><input type="radio" name="f-body" value="Planning Board" onchange="runSearch()" /> Planning Board</label>
+          <label class="filter-opt"><input type="radio" name="f-body" value="Other boards" onchange="runSearch()" /> Other boards</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Document Type</div>
+          <label class="filter-opt"><input type="checkbox" name="f-type" value="POR" onchange="runSearch()" /> Policy Orders (POR)</label>
+          <label class="filter-opt"><input type="checkbox" name="f-type" value="CMA" onchange="runSearch()" /> City Manager's Agenda (CMA)</label>
+          <label class="filter-opt"><input type="checkbox" name="f-type" value="ORD" onchange="runSearch()" /> Ordinances (ORD)</label>
+          <label class="filter-opt"><input type="checkbox" name="f-type" value="MTG" onchange="runSearch()" /> Meetings &amp; Minutes</label>
+          <label class="filter-opt"><input type="checkbox" name="f-type" value="DOCK" onchange="runSearch()" /> Historical Docket (1942–2003)</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-title">Year / Era</div>
+          <div class="era-pills">
+            <button type="button" class="era-pill active" data-era="all" onclick="setEra('all', this)">All years</button>
+            <button type="button" class="era-pill" data-era="2024-2026" onclick="setEra('2024-2026', this)">2024–2026</button>
+            <button type="button" class="era-pill" data-era="2020-2023" onclick="setEra('2020-2023', this)">2020–2023</button>
+            <button type="button" class="era-pill" data-era="2014-2019" onclick="setEra('2014-2019', this)">2014–2019</button>
+            <button type="button" class="era-pill" data-era="1942-2003" onclick="setEra('1942-2003', this)">1942–2003</button>
+          </div>
+        </div>
+
+        <details class="filter-group filter-details">
+          <summary>Outcome &amp; Votes</summary>
+          <label class="filter-opt"><input type="checkbox" name="f-proc" value="adopted" onchange="runSearch()" /> Adopted / Ordained</label>
+          <label class="filter-opt"><input type="checkbox" name="f-proc" value="failed" onchange="runSearch()" /> Failed</label>
+          <label class="filter-opt"><input type="checkbox" name="f-proc" value="filed" onchange="runSearch()" /> Placed on file</label>
+          <label class="filter-opt"><input type="checkbox" name="f-proc" value="split" onchange="runSearch()" /> Split roll-call vote</label>
+          <label class="filter-opt"><input type="checkbox" name="f-proc" value="charter" onchange="runSearch()" /> Charter Right exercised</label>
+        </details>
+
+        <details class="filter-group filter-details">
+          <summary>City Councillor</summary>
+          <select id="adv-councillor" class="filter-select" aria-label="Filter by City Councillor" onchange="runSearch()">
+            <option value="all">Any Councillor</option>
+            <option value="Sumbul Siddiqui">Mayor Sumbul Siddiqui</option>
+            <option value="Burhan Azeem">Vice Mayor Burhan Azeem</option>
+            <option value="Ayah Al-Zubi">Councillor Ayah Al-Zubi</option>
+            <option value="Tim Flaherty">Councillor Tim Flaherty</option>
+            <option value="Marc C. McGovern">Councillor Marc C. McGovern</option>
+            <option value="Patricia Nolan">Councillor Patricia Nolan</option>
+            <option value="E. Denise Simmons">Councillor E. Denise Simmons</option>
+            <option value="Jivan Sobrinho-Wheeler">Councillor Jivan Sobrinho-Wheeler</option>
+            <option value="Catherine Zusy">Councillor Catherine Zusy</option>
+            <option value="Paul F. Toner">Paul F. Toner (2022–25)</option>
+            <option value="Ayesha M. Wilson">Ayesha M. Wilson (2024–25)</option>
+          </select>
+        </details>
+
+        <details class="filter-group filter-details">
+          <summary>Attachments &amp; History</summary>
+          <label class="filter-opt"><input type="checkbox" name="f-extra" value="vote" onchange="runSearch()" /> Has roll-call vote</label>
+          <label class="filter-opt"><input type="checkbox" name="f-extra" value="pdfs" onchange="runSearch()" /> Has PDF attachments</label>
+          <label class="filter-opt"><input type="checkbox" name="f-extra" value="multi" onchange="runSearch()" /> Multiple meetings</label>
+        </details>
+      </aside>
+
+      <div>
+        <div class="results-meta">
+          <span id="adv-count" style="font-size:14px;font-weight:600">Start with a keyword, body, or filter</span>
+          <span class="section-meta">City Council · School Committee · 61 boards</span>
+        </div>
+        <div id="adv-chips" class="active-chips"></div>
+
+        <div id="adv-welcome" class="archive-welcome">
+          <div class="archive-plate">
+            <h3 class="archive-plate-title">Search by street, issue, or official</h3>
+            <p class="archive-plate-desc">Type a street (Broadway, Garden St), topic (Alewife CSO, housing), docket code (POR 2025 #86), or official's name.</p>
+            <div class="archive-plate-links">
+              <a onclick="quickSearch('Alewife CSO')">Alewife CSO →</a>
+              <a onclick="quickSearch('Broadway')">Broadway →</a>
+              <a onclick="quickSearch('housing')">Housing →</a>
+            </div>
+          </div>
+
+          <div class="archive-plate">
+            <h3 class="archive-plate-title">Search inside reports, minutes &amp; history</h3>
+            <p class="archive-plate-desc">Matches full text inside attached PDFs, City Manager reports, School Committee minutes, ordinances, and Clerk dockets back to 1942.</p>
+            <div class="archive-plate-links">
+              <a onclick="quickSearch('', null, 'ORD')">Ordinances →</a>
+              <a onclick="quickSearch('', 'School Committee')">School Committee →</a>
+              <a onclick="showAllDemoRecords()">Browse all indexed records →</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="adv-results"></div>
+      </div>
+    </div>
+
+        <footer class="site-footer">
+      <div class="footer-top">
+        <span>Spot an error, broken link, or missing record? <a class="footer-corrections" href="https://cambridgerecord.org/corrections.html" target="_blank" rel="noopener">Submit a correction →</a></span>
+        <span>Unofficial · Not affiliated with the City of Cambridge</span>
+      </div>
+      <div>Assembled from the public record: the City Clerk's files and the city's meeting portals.</div>
+      
+    </footer>
+  </div>
+  <script src="/cambridge-preview/assets/app.js"></script>
+</body>
+</html>
